@@ -27,13 +27,15 @@ export function PdfViewer({
   const [doc, setDoc] = useState<unknown>(null);
   const [pageCount, setPageCount] = useState(0);
   const [page, setPage] = useState(highlight?.page ?? 1);
+  const [prevHighlightPage, setPrevHighlightPage] = useState(highlight?.page);
+  // Adjust during render when the highlight prop changes (no effect sync).
+  if (highlight?.page && highlight.page !== prevHighlightPage) {
+    setPrevHighlightPage(highlight.page);
+    setPage(highlight.page);
+  }
   const [error, setError] = useState<string | null>(null);
   const [rendering, setRendering] = useState(true);
   const [pageDims, setPageDims] = useState<{ w: number; h: number } | null>(null);
-
-  useEffect(() => {
-    if (highlight?.page) setPage(highlight.page);
-  }, [highlight?.page]);
 
   useEffect(() => {
     let cancelled = false;

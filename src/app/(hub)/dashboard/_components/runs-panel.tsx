@@ -35,11 +35,13 @@ export function RunsPanel({ initialOpenRunId }: { initialOpenRunId?: string }) {
   const [openRun, setOpenRun] = useState<string | null>(initialOpenRunId ?? null);
   const router = useRouter();
   const searchParams = useSearchParams();
-
-  useEffect(() => {
-    const urlRun = searchParams.get("run");
-    if (urlRun) setOpenRun(urlRun);
-  }, [searchParams]);
+  const urlRun = searchParams.get("run");
+  const [prevUrlRun, setPrevUrlRun] = useState<string | null>(urlRun);
+  // Adjust during render when ?run= changes (no effect sync).
+  if (urlRun && urlRun !== prevUrlRun) {
+    setPrevUrlRun(urlRun);
+    setOpenRun(urlRun);
+  }
 
   useEffect(() => {
     let stop = false;
